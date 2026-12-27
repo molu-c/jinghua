@@ -48,7 +48,7 @@ function main(config) {
     "DOMAIN,localhost,DIRECT","DOMAIN-SUFFIX,lan,DIRECT","DOMAIN-SUFFIX,local,DIRECT","IP-CIDR,127.0.0.0/8,DIRECT,no-resolve","IP-CIDR,10.0.0.0/8,DIRECT,no-resolve","IP-CIDR,172.16.0.0/12,DIRECT,no-resolve","IP-CIDR,192.168.0.0/16,DIRECT,no-resolve","IP-CIDR6,::1/128,DIRECT,no-resolve","IP-CIDR6,fc00::/7,DIRECT,no-resolve","IP-CIDR6,fe80::/10,DIRECT,no-resolve","RULE-SET,private,DIRECT","RULE-SET,private_ip,DIRECT,no-resolve",
     "RULE-SET,geolocation-cn,直连","RULE-SET,games_cn,直连","RULE-SET,games_download_cn,直连","RULE-SET,synology,直连","RULE-SET,nvidia_cn,直连","RULE-SET,apple_cn,直连","RULE-SET,microsoft_cn,直连",
     "DOMAIN-SUFFIX,openai.com,AI","DOMAIN-SUFFIX,chatgpt.com,AI","DOMAIN-SUFFIX,claude.ai,AI","DOMAIN-SUFFIX,anthropic.com,AI","DOMAIN-SUFFIX,gemini.google.com,AI","DOMAIN-SUFFIX,muse.ai,AI",
-    "RULE-SET,geolocation-!cn,默认代理","RULE-SET,cn,直连","RULE-SET,cn_ip,直连","RULE-SET,private_ip,DIRECT","MATCH,漏网之鱼","NETWORK,UDP,REJECT",
+    "RULE-SET,geolocation-!cn,默认代理","RULE-SET,cn,直连","RULE-SET,cn_ip,直连,no-resolve","MATCH,漏网之鱼",
   ];
   return config;
 }
