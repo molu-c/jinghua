@@ -10,7 +10,7 @@
 #!system=iOS, iPadOS
 #!system_version = 
 #!loon_version = 3.5.1 (978)
-#!date=2026-12-20 11:26:00
+#!date=2026-12-27 17:03:54
 #!remark=下方的所有规则都标注了对应的hostname，可能存在错误或者遗漏，欢迎反馈。对于无法/可选MITM的hostname都特别做了“如开启可自行添加主机名”提示，如果提示后面没有标注主机名则包含所有主机名，否则只包含提示语后面的主机名。
 #############################################
 # "reject"        策略返回 HTTP 状态码 404,不附带任何额外内容
@@ -6175,7 +6175,7 @@ request if ${url} ~= /^https:\/\/sf\d+-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pa
 request if ${url} ~= /^https:\/\/lf-cdn-tos\.bytescm\.com\/obj\/static\/ad\//i then reject(404)
 
 # > 前程无忧 51Job
-# hostname = appapi.51job*.com, cupid.51job*.comhostname = img01.51jobcdn.com, cupid.51job*.com
+# hostname = appapi.51job*.com, cupid.51job*.com, img01.51jobcdn.com
 request if ${url} ~= /^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(adtrace|get_launch|get_prompt)/i then reject(404)
 request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/index\/recommend-infos/i then reject(404)
 
@@ -7070,7 +7070,7 @@ request if ${url} ~= /^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobi
 request if ${url} ~= /^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit\//i then reject(404)
 
 # > 下厨房
-# hostname = *.pglstatp-toutiao.com, res1.hubcloud.com.cnhostname = api.xiachufang.com
+# hostname = *.pglstatp-toutiao.com, res1.hubcloud.com.cn, api.xiachufang.com
 request if ${url} ~= /^https?:\/\/api\.xiachufang\.com\/v\d\/ad\//i then reject(404)
 # 首页会有一小部分图片误杀
 request if ${url} ~= /^https?:\/\/images\.cib\.com\.cn\/commons\/uploads\/commons\/[a-zA-Z0-9]{32}\.jpg\?ver=20221[1-2]{1}/i then reject(200)
@@ -8285,7 +8285,7 @@ response if ${url} ~= /^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/catering([
 #http-response ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/(v4\/client\/getsplashscreen|v2\/deeplink\/geturl|v1\/(client\/getconf|adv\/getadvlistbatch\?positions=iOS_tab|dailyrecommend\/getdailyrecommend)) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/qidian.js, requires-body=true, timeout=60, tag=起点读书
 
 # > 前程无忧 51Job
-# hostname = appapi.51job*.com, cupid.51job*.comhostname = img01.51jobcdn.com, cupid.51job*.com
+# hostname = appapi.51job*.com, cupid.51job*.com, img01.51jobcdn.com
 response if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/noauth\/recommend\/job-tab-dynamic/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/51job.js") with enable=${51job_enable}, tag="51job", timeout=60, requires_body=true
 
 
@@ -8580,7 +8580,7 @@ response if ${url} ~= /^https?:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.up
 # hostname = api.ulife.group
 response if ${url} ~= /^https?:\/\/api\.ulife\.group\/market\/homeIconDetail\/list\/v7/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/yx.js") with enable=${yzxiapp_enable}, tag="悠洗APP", timeout=60, requires_body=true
 
-# > YouTube
+# > Youtube (Music) Enhance
 # hostname = *.googlevideo.com, youtubei.googleapis.com
 response if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js", {${captionLang}, ${blockUpload}, ${blockImmersive}, ${blockShorts}, ${debug}}) with enable=${youtube_enable}, tag="youtube.response", requires_body=true, binary_body_mode=true
 request if ${url} ~= /^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js", {${captionLang}}) with enable=${youtube_enable}, tag="youtube.request.init", requires_body=true, binary_body_mode=true
