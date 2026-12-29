@@ -1,8 +1,8 @@
 /**
- * mihomo配置覆写脚本（全量版）
+ * mihomo配置覆写脚本（精简版）
  * 作者：AIsouler
  * 源仓库：https://github.com/AIsouler/MyClash
- * 脚本链接：https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/mihomoScript.js
+ * 脚本链接：https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/mihomoScriptLite.js
  * 友情推荐，非常好用、省电且内存占用低的代理软件：https://github.com/appshubcc/Bettbox
  */
 
@@ -23,28 +23,10 @@ const ruleOptionsEnable = {
 
   // 以下为分流策略配置
   '🏠 私有网络': true, // 私有网络走代理（陈先生定制）
-  FCM: true, // Google FCM 服务
-  YouTube: true, // YouTube视频平台
   Google: true, // Google服务
   AI: true, // 国外AI服务
-  GitHub: true, // GitHub代码托管平台
-  Microsoft: true, // Microsoft服务
-  Apple: true, // Apple服务
   Telegram: true, // Telegram通讯软件
   Steam: true, // Steam游戏平台
-  TikTok: true, // TikTok视频平台
-  Twitter: true, // Twitter社交平台
-  Reddit: true, // Reddit论坛
-  Meta: true, // Meta服务
-  Line: true, // Line通讯软件
-  Netflix: true, // Netflix视频平台
-  Emby: true, // Emby媒体服务
-  PikPak: true, // PikPak网盘服务
-  Spotify: true, // Spotify音乐服务
-  Crypto: true, // 加密货币相关服务
-  PayPal: true, // PayPal支付服务
-  Patreon: true, // Patreon创作者赞助平台
-  EHentai: true, // E-Hentai网站
   AdBlock: true, // 广告拦截
 
   // 节点策略组
@@ -53,7 +35,6 @@ const ruleOptionsEnable = {
   美国: true, // 美国节点策略组
   新加坡: true, // 新加坡节点策略组
   台湾: true, // 台湾节点策略组
-  韩国: false, // 韩国节点策略组
   低倍率节点: true, // 低倍率节点策略组
   高倍率节点: true, // 高倍率节点策略组
   家宽节点: true, // 家宽节点策略组
@@ -198,13 +179,6 @@ const nodeGroupConfigs = [
     flag: '🇹🇼',
     regex: /🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan/i,
     icon: `${iconBaseUrl}Taiwan.svg`,
-  },
-  {
-    name: '韩国',
-    type: 'region',
-    flag: '🇰🇷',
-    regex: /🇰🇷|韩国|南韩|首尔|釜山|(?<![A-Za-z])(?:KR|KOR)(?![A-Za-z])|korea|seoul/i,
-    icon: `${iconBaseUrl}Korea.svg`,
   },
 
   {
@@ -393,36 +367,6 @@ const functionalGroupConfigs = [
     icon: `${iconBaseUrl}China.svg`,
   },
   {
-    name: 'FCM',
-    baseOption: selectBaseOption,
-    direct: true,
-    defaultSelected: '直连',
-    providers: {
-      googlefcm: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/googlefcm.mrs`,
-        path: './ruleset/googlefcm.mrs',
-        'path-in-bundle': 'geo/geosite/googlefcm.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Fcm.svg`,
-    rules: ['RULE-SET,googlefcm,FCM'],
-  },
-  {
-    name: 'YouTube',
-    baseOption: selectBaseOption,
-    providers: {
-      youtube: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/youtube.mrs`,
-        path: './ruleset/youtube.mrs',
-        'path-in-bundle': 'geo/geosite/youtube.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}YouTube.svg`,
-    rules: ['RULE-SET,youtube,YouTube'],
-  },
-  {
     name: 'Google',
     baseOption: selectBaseOption,
     providers: {
@@ -462,64 +406,6 @@ const functionalGroupConfigs = [
       'DOMAIN-SUFFIX,intercom.io,AI',
       'DOMAIN-SUFFIX,intercomcdn.com,AI',
     ],
-  },
-  {
-    name: 'GitHub',
-    baseOption: selectBaseOption,
-    providers: {
-      github: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/github.mrs`,
-        path: './ruleset/github.mrs',
-        'path-in-bundle': 'geo/geosite/github.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}GitHub.svg`,
-    rules: ['RULE-SET,github,GitHub'],
-  },
-  {
-    name: 'Microsoft',
-    baseOption: selectBaseOption,
-    direct: true,
-    providers: {
-      microsoft: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/microsoft.mrs`,
-        path: './ruleset/microsoft.mrs',
-        'path-in-bundle': 'geo/geosite/microsoft.mrs',
-      },
-      microsoft_ip: {
-        ...ipCidrRuleProviderBase,
-        url: `${ruleSetBaseUrl}geoip/microsoft.mrs`,
-        path: './ruleset/microsoft_ip.mrs',
-        'path-in-bundle': 'geo/geoip/microsoft.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Microsoft.svg`,
-    rules: ['RULE-SET,microsoft,Microsoft'],
-    ipRules: ['RULE-SET,microsoft_ip,Microsoft'],
-  },
-  {
-    name: 'Apple',
-    baseOption: selectBaseOption,
-    direct: true,
-    providers: {
-      apple: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/apple.mrs`,
-        path: './ruleset/apple.mrs',
-        'path-in-bundle': 'geo/geosite/apple.mrs',
-      },
-      apple_ip: {
-        ...ipCidrRuleProviderBase,
-        url: `${ruleSetBaseUrl}geoip/apple.mrs`,
-        path: './ruleset/apple_ip.mrs',
-        'path-in-bundle': 'geo/geoip/apple.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Apple.svg`,
-    rules: ['RULE-SET,apple,Apple'],
-    ipRules: ['RULE-SET,apple_ip,Apple'],
   },
   {
     name: 'Telegram',
@@ -563,232 +449,6 @@ const functionalGroupConfigs = [
     icon: `${iconBaseUrl}Steam.svg`,
     rules: ['RULE-SET,steam,Steam'],
     ipRules: ['RULE-SET,steam_ip,Steam'],
-  },
-  {
-    name: 'TikTok',
-    baseOption: selectBaseOption,
-    defaultSelected: '日本',
-    providers: {
-      tiktok: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/tiktok.mrs`,
-        path: './ruleset/tiktok.mrs',
-        'path-in-bundle': 'geo/geosite/tiktok.mrs',
-      },
-      tiktok_ip: {
-        ...ipCidrRuleProviderBase,
-        url: `${ruleSetBaseUrl}geoip/tiktok.mrs`,
-        path: './ruleset/tiktok_ip.mrs',
-        'path-in-bundle': 'geo/geoip/tiktok.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}TikTok.svg`,
-    rules: ['RULE-SET,tiktok,TikTok'],
-    ipRules: ['RULE-SET,tiktok_ip,TikTok'],
-  },
-  {
-    name: 'Twitter',
-    baseOption: selectBaseOption,
-    providers: {
-      twitter: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/twitter.mrs`,
-        path: './ruleset/twitter.mrs',
-        'path-in-bundle': 'geo/geosite/twitter.mrs',
-      },
-      twitter_ip: {
-        ...ipCidrRuleProviderBase,
-        url: `${ruleSetBaseUrl}geoip/twitter.mrs`,
-        path: './ruleset/twitter_ip.mrs',
-        'path-in-bundle': 'geo/geoip/twitter.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Twitter.svg`,
-    rules: ['RULE-SET,twitter,Twitter'],
-    ipRules: ['RULE-SET,twitter_ip,Twitter'],
-  },
-  {
-    name: 'Reddit',
-    baseOption: selectBaseOption,
-    providers: {
-      reddit: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/reddit.mrs`,
-        path: './ruleset/reddit.mrs',
-        'path-in-bundle': 'geo/geosite/reddit.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Reddit.svg`,
-    rules: ['RULE-SET,reddit,Reddit'],
-  },
-  {
-    name: 'Meta',
-    baseOption: selectBaseOption,
-    providers: {
-      meta: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/meta.mrs`,
-        path: './ruleset/meta.mrs',
-        'path-in-bundle': 'geo/geosite/meta.mrs',
-      },
-      facebook_ip: {
-        ...ipCidrRuleProviderBase,
-        url: `${ruleSetBaseUrl}geoip/facebook.mrs`,
-        path: './ruleset/facebook_ip.mrs',
-        'path-in-bundle': 'geo/geoip/facebook.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Meta.svg`,
-    rules: ['RULE-SET,meta,Meta'],
-    ipRules: ['RULE-SET,facebook_ip,Meta'],
-  },
-  {
-    name: 'Line',
-    baseOption: selectBaseOption,
-    providers: {
-      line: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/line.mrs`,
-        path: './ruleset/line.mrs',
-        'path-in-bundle': 'geo/geosite/line.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Line.svg`,
-    rules: ['RULE-SET,line,Line'],
-  },
-  {
-    name: 'Netflix',
-    baseOption: selectBaseOption,
-    providers: {
-      netflix: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/netflix.mrs`,
-        path: './ruleset/netflix.mrs',
-        'path-in-bundle': 'geo/geosite/netflix.mrs',
-      },
-      netflix_ip: {
-        ...ipCidrRuleProviderBase,
-        url: `${ruleSetBaseUrl}geoip/netflix.mrs`,
-        path: './ruleset/netflix_ip.mrs',
-        'path-in-bundle': 'geo/geoip/netflix.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Netflix.svg`,
-    rules: ['RULE-SET,netflix,Netflix'],
-    ipRules: ['RULE-SET,netflix_ip,Netflix'],
-  },
-  {
-    name: 'Emby',
-    baseOption: selectBaseOption,
-    direct: true,
-    providers: {
-      emby: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/category-emby.mrs`,
-        path: './ruleset/emby.mrs',
-        'path-in-bundle': 'geo/geosite/category-emby.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Emby.svg`,
-    rules: ['RULE-SET,emby,Emby'],
-  },
-  {
-    name: 'PikPak',
-    baseOption: selectBaseOption,
-    direct: true,
-    providers: {
-      pikpak: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/pikpak.mrs`,
-        path: './ruleset/pikpak.mrs',
-        'path-in-bundle': 'geo/geosite/pikpak.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}PikPak.svg`,
-    rules: ['RULE-SET,pikpak,PikPak'],
-  },
-  {
-    name: 'Spotify',
-    baseOption: selectBaseOption,
-    direct: true,
-    providers: {
-      spotify: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/spotify.mrs`,
-        path: './ruleset/spotify.mrs',
-        'path-in-bundle': 'geo/geosite/spotify.mrs',
-      },
-      spotify_ip: {
-        ...ipCidrRuleProviderBase,
-        url: `${ruleSetBaseUrl}geoip/spotify.mrs`,
-        path: './ruleset/spotify_ip.mrs',
-        'path-in-bundle': 'geo/geoip/spotify.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Spotify.svg`,
-    rules: ['RULE-SET,spotify,Spotify'],
-    ipRules: ['RULE-SET,spotify_ip,Spotify'],
-  },
-  {
-    name: 'Crypto',
-    baseOption: selectBaseOption,
-    defaultSelected: '日本',
-    providers: {
-      cryptocurrency: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/category-cryptocurrency.mrs`,
-        path: './ruleset/cryptocurrency.mrs',
-        'path-in-bundle': 'geo/geosite/category-cryptocurrency.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Bitcoin.svg`,
-    rules: ['RULE-SET,cryptocurrency,Crypto'],
-  },
-  {
-    name: 'PayPal',
-    baseOption: selectBaseOption,
-    defaultSelected: '美国',
-    providers: {
-      paypal: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/paypal.mrs`,
-        path: './ruleset/paypal.mrs',
-        'path-in-bundle': 'geo/geosite/paypal.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}PayPal.svg`,
-    rules: ['RULE-SET,paypal,PayPal'],
-  },
-  {
-    name: 'Patreon',
-    baseOption: selectBaseOption,
-    defaultSelected: '香港',
-    providers: {
-      patreon: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/patreon.mrs`,
-        path: './ruleset/patreon.mrs',
-        'path-in-bundle': 'geo/geosite/patreon.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Patreon.svg`,
-    rules: ['RULE-SET,patreon,Patreon'],
-  },
-  {
-    name: 'EHentai',
-    baseOption: selectBaseOption,
-    direct: true,
-    defaultSelected: '美国',
-    providers: {
-      ehentai: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/ehentai.mrs`,
-        path: './ruleset/ehentai.mrs',
-        'path-in-bundle': 'geo/geosite/ehentai.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}EHentai.svg`,
-    rules: ['RULE-SET,ehentai,EHentai'],
   },
   {
     name: 'AdBlock',
@@ -2378,8 +2038,6 @@ function collectProxyDomains(proxies) {
  * @param {Object<string, string[]>} ruleSetDnsPolicy 已启用分流组域名规则集对应的 DNS 策略映射
  */
 function buildDnsAndHostsConfig(config, filteredProxies, ruleSetDnsPolicy) {
-  const minimalModeEnabled = ruleOptionsEnable.极简国内外分流模式;
-
   const originalDnsConfig = config.dns || {};
   const listen = parseListenValue(originalDnsConfig['listen']);
   const proxyServerNameservers = toNonEmptyList(originalDnsConfig['proxy-server-nameserver']);
@@ -2449,13 +2107,7 @@ function buildDnsAndHostsConfig(config, filteredProxies, ruleSetDnsPolicy) {
     'enhanced-mode': 'fake-ip',
     'fake-ip-range': '198.18.0.1/15',
     'fake-ip-range6': '2001:2::1/48',
-    'fake-ip-filter': [
-      'rule-set:private',
-      'rule-set:fakeip_filter',
-      'rule-set:cn',
-      ...(minimalModeEnabled ? [] : ruleOptionsEnable['FCM'] ? ['rule-set:googlefcm'] : []),
-      ...proxyFakeIpFilter,
-    ],
+    'fake-ip-filter': ['rule-set:private', 'rule-set:fakeip_filter', 'rule-set:cn', ...proxyFakeIpFilter],
     'default-nameserver': defaultDns,
     'proxy-server-nameserver': proxyServerDns,
     ...(Object.keys(proxyServerPolicy).length > 0 && {
