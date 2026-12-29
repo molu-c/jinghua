@@ -43,11 +43,11 @@ function main(config) {
     {name:"AI",type:"select",icon:icon+"OpenAI.svg",proxies:["自动选择","手动选择",...regionNames]},
     {name:"漏网之鱼",type:"select",icon:icon+"Stack.svg",proxies:["自动选择","手动选择",...regionNames]},
     {name:"直连",type:"select",icon:icon+"China.svg",proxies:directProxies.map(p=>p.name)},
-    {name:"🏠 私有网络",type:"select",icon:icon+"China.svg",proxies:["DIRECT","直连"]},
+    {name:"🏠 私有网络",type:"select",icon:icon+"China.svg",proxies:["默认代理","自动选择","手动选择",...regionNames,"DIRECT","直连"]},
   );
   config["proxy-groups"]=groups;
   config.rules=[
-    "DOMAIN,localhost,DIRECT","DOMAIN-SUFFIX,lan,DIRECT","DOMAIN-SUFFIX,local,DIRECT","IP-CIDR,127.0.0.0/8,DIRECT,no-resolve","IP-CIDR,10.0.0.0/8,DIRECT,no-resolve","IP-CIDR,172.16.0.0/12,DIRECT,no-resolve","IP-CIDR,192.168.0.0/16,DIRECT,no-resolve","IP-CIDR6,::1/128,DIRECT,no-resolve","IP-CIDR6,fc00::/7,DIRECT,no-resolve","IP-CIDR6,fe80::/10,DIRECT,no-resolve","RULE-SET,private,DIRECT","RULE-SET,private_ip,DIRECT,no-resolve","RULE-SET,private-ip,🏠 私有网络,no-resolve",
+    "DOMAIN,localhost,DIRECT","DOMAIN-SUFFIX,lan,DIRECT","DOMAIN-SUFFIX,local,DIRECT","IP-CIDR,127.0.0.0/8,DIRECT,no-resolve","IP-CIDR,10.0.0.0/8,DIRECT,no-resolve","IP-CIDR,172.16.0.0/12,DIRECT,no-resolve","IP-CIDR,192.168.0.0/16,DIRECT,no-resolve","IP-CIDR6,::1/128,DIRECT,no-resolve","IP-CIDR6,fc00::/7,DIRECT,no-resolve","IP-CIDR6,fe80::/10,DIRECT,no-resolve","RULE-SET,private-ip,🏠 私有网络,no-resolve","RULE-SET,private,DIRECT","RULE-SET,private_ip,DIRECT,no-resolve",
     "RULE-SET,geolocation-cn,直连","RULE-SET,games_cn,直连","RULE-SET,games_download_cn,直连","RULE-SET,synology,直连","RULE-SET,nvidia_cn,直连","RULE-SET,apple_cn,直连","RULE-SET,microsoft_cn,直连",
     "DOMAIN-SUFFIX,openai.com,AI","DOMAIN-SUFFIX,chatgpt.com,AI","DOMAIN-SUFFIX,claude.ai,AI","DOMAIN-SUFFIX,anthropic.com,AI","DOMAIN-SUFFIX,gemini.google.com,AI","DOMAIN-SUFFIX,muse.ai,AI",
     "RULE-SET,geolocation-!cn,默认代理","RULE-SET,cn,直连","RULE-SET,cn_ip,直连,no-resolve","MATCH,漏网之鱼",
