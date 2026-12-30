@@ -23,7 +23,6 @@ const ruleOptionsEnable = {
 
   // 以下为分流策略配置
   '🏠 私有网络': true, // 私有网络走代理（陈先生定制）
-  PROXY: true, // 模块 PROXY 规则兼容组，默认走默认代理（陈先生定制）
   Google: false, // 陈先生定制：关闭此分流组 // Google服务
   AI: true, // 国外AI服务
   Telegram: false, // 陈先生定制：关闭此分流组 // Telegram通讯软件
@@ -366,12 +365,6 @@ const functionalGroupConfigs = [
     baseOption: selectBaseOption,
     direct: true,
     icon: `${iconBaseUrl}China.svg`,
-  },
-  {
-    // 陈先生定制：兼容模块里写 PROXY 的规则，默认走默认代理
-    name: 'PROXY',
-    baseOption: selectBaseOption,
-    icon: `${iconBaseUrl}Proxy.svg`,
   },
   {
     name: 'Google',
@@ -859,21 +852,12 @@ function buildMinimalFunctionalGroups(allProxyNames, customNodeGroupNames, chain
     icon: `${iconBaseUrl}China.svg`,
   };
 
-  // 陈先生定制：极简模式下 PROXY 兼容组同样默认走默认代理
-  const proxyGroup = {
-    ...selectBaseOption,
-    name: 'PROXY',
-    proxies: ['默认代理', ...(autoSelectGroupEnabled ? ['自动选择'] : [])],
-    icon: `${iconBaseUrl}Proxy.svg`,
-  };
-
   const globalGroup = {
     ...selectBaseOption,
     name: 'GLOBAL',
     proxies: [
       defaultGroup.name,
       privateGroup.name,
-      proxyGroup.name,
       ...customNodeGroupNames,
       ...(chainGroup ? [chainGroup.name] : []),
       ...(autoSelectGroupEnabled ? [autoSelectGroup.name] : []),
@@ -884,7 +868,7 @@ function buildMinimalFunctionalGroups(allProxyNames, customNodeGroupNames, chain
 
   return {
     globalGroup,
-    functionalGroups: [defaultGroup, privateGroup, proxyGroup, ...(autoSelectGroupEnabled ? [autoSelectGroup] : [])],
+    functionalGroups: [defaultGroup, privateGroup, ...(autoSelectGroupEnabled ? [autoSelectGroup] : [])],
     functionalRules: [],
     functionalIpRules: [],
     priorityRules: [],
