@@ -23,11 +23,11 @@ const ruleOptionsEnable = {
 
   // 以下为分流策略配置
   '🏠 私有网络': true, // 私有网络走代理（陈先生定制）
-  Google: true, // Google服务
+  Google: false, // 陈先生定制：关闭此分流组 // Google服务
   AI: true, // 国外AI服务
-  Telegram: true, // Telegram通讯软件
-  Steam: true, // Steam游戏平台
-  AdBlock: true, // 广告拦截
+  Telegram: false, // 陈先生定制：关闭此分流组 // Telegram通讯软件
+  Steam: false, // 陈先生定制：关闭此分流组 // Steam游戏平台
+  AdBlock: false, // 陈先生定制：关闭此分流组 // 广告拦截
 
   // 节点策略组
   香港: true, // 香港节点策略组
