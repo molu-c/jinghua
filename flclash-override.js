@@ -2186,7 +2186,7 @@ function main(config, profileName) {
     'NETWORK,UDP,REJECT',
   ];
 
-  newConfig['mixed-port'] = 7890;
+  // 端口由 FlClash 应用自身管理，脚本不写 mixed-port/port/socks-port，避免与 ClashBox 等占用冲突
   newConfig['allow-lan'] = false;
   newConfig['ipv6'] = true;
   newConfig['mode'] = 'rule';
