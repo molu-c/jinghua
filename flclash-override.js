@@ -815,22 +815,8 @@ function buildMinimalFunctionalGroups(allProxyNames, customNodeGroupNames, chain
     icon: `${iconBaseUrl}China.svg`,
   };
 
-  const globalGroup = {
-    ...selectBaseOption,
-    name: 'GLOBAL',
-    proxies: [
-      defaultGroup.name,
-      privateGroup.name,
-      ...customNodeGroupNames,
-      ...(chainGroup ? [chainGroup.name] : []),
-      ...(autoSelectGroupEnabled ? [autoSelectGroup.name] : []),
-      directGroup.name,
-    ],
-    icon: `${iconBaseUrl}Global.svg`,
-  };
 
   return {
-    globalGroup,
     functionalGroups: [defaultGroup, privateGroup, ...(autoSelectGroupEnabled ? [autoSelectGroup] : [])],
     functionalRules: [],
     functionalIpRules: [],
@@ -971,21 +957,8 @@ function buildFunctionalGroups(filteredProxies, generatedNodeGroups, customInfo,
     hidden: hideManualSelectGroupEnabled,
   };
 
-  const globalGroup = {
-    ...selectBaseOption,
-    name: 'GLOBAL',
-    proxies: [
-      ...functionalGroups.map((group) => group.name),
-      ...customNodeGroupNames,
-      ...(chainGroup ? [chainGroup.name] : []),
-      directGroup.name,
-      ...generatedNodeGroups.map((group) => group.name),
-    ],
-    icon: `${iconBaseUrl}Global.svg`,
-  };
 
   return {
-    globalGroup,
     functionalGroups,
     functionalRules,
     functionalIpRules,
@@ -2149,7 +2122,6 @@ function main(config, profileName) {
     : buildNodeGroups(filteredProxies, customProxies, nodeGroupNameSuffix);
 
   const {
-    globalGroup,
     functionalGroups,
     functionalRules,
     functionalIpRules,
@@ -2215,7 +2187,6 @@ function main(config, profileName) {
 
   const proxies = [...mappedProxies, ...customProxies, ...directProxyConfigs];
   const proxyGroups = [
-    globalGroup,
     ...functionalGroups,
     ...(customNodeGroup ? [customNodeGroup] : []),
     ...(chainGroup ? [chainGroup] : []),
